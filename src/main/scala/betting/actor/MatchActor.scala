@@ -23,9 +23,13 @@ object MatchActor {
                 case 0 => replyTo ! game.endsInDraw
                 case 1 => replyTo ! game.firstTeamWinsOdds
                 case 2 => replyTo ! game.secondTeamWinsOdds
+                case _ => context.log.warn(s"Invalid outcome $outcome for match $matchId")
               }
-            case None => context.log.warn("wrong number")
+            case None => context.log.warn(s"Match $matchId not found")
           }
+          Behaviors.same
+        case GetMatch(matchId, replyTo) =>
+          replyTo ! state.get(matchId)
           Behaviors.same
       }
     }

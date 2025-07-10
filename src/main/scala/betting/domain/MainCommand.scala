@@ -30,6 +30,22 @@ final case class MainPlaceBet(
                                stake: BigDecimal,
                              ) extends MainCommand
 
+final case class MainPlaceBetNew(
+                                  betId: UUID,
+                                  userId: UUID,
+                                  matchId: UUID,
+                                  selection: BigDecimal,
+                                  stake: BigDecimal,
+                                ) extends MainCommand
+
+final case class PlaceCurrentBet(
+                                  betId: UUID,
+                                  userId: UUID,
+                                  matchId: UUID,
+                                  selection: BigDecimal,
+                                  stake: BigDecimal,
+                                ) extends MainCommand
+
 final case class MainDeleteBet(betId: UUID, replyTo: ActorRef[ActionConfirmation])
   extends MainCommand
 
@@ -49,3 +65,6 @@ final case class MainUpdateBet(betId: UUID,
                               ) extends MainCommand
 
 final case class InfoLog(msg: String) extends MainCommand
+
+final case class MainGetQueue(userId: UUID,
+                              replyTo: ActorRef[printQueue]) extends MainCommand

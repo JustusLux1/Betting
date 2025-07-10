@@ -20,6 +20,11 @@ final case class Match(
 
                       ) extends MatchCommand
 
+final case class GetMatch(
+                           matchId: UUID,
+                           replyTo: ActorRef[Option[Match]]
+                         ) extends MatchCommand
+
 final case class getOddsFromScenario(matchId: UUID,
                                      outcome: BigDecimal,
                                      replyTo: ActorRef[BigDecimal]) extends MatchCommand

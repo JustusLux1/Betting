@@ -63,7 +63,7 @@ object BetActor {
               behavior(updatedState)
 
             case None =>
-              println("Ne es gibt die bet")
+              println("Ne es gibt die bet nicht")
               replyTo ! ActionConfirmation("no such Bet with" + betId + "was found")
               Behaviors.same
           }
