@@ -55,12 +55,12 @@ object BetActor {
           state.get(betId) match {
             case Some(existingBet) =>
               // Bet mit neuen Werten kopieren
-              print("Ja es gibt die bet")
+              print("Es gibt diese Bet")
               val updatedBet = existingBet.copy(
                 stake = newStake,
                 offeredOdds = newOdds
               )
-              println("Bet wird geändert nr:" + newStake)
+              println("aender betNr:" + newStake)
               val updatedState = state + (betId -> updatedBet)
               replyTo ! ActionConfirmation("succesful update")
               behavior(updatedState)
