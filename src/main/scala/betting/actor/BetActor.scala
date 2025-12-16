@@ -9,12 +9,15 @@ import java.util.UUID
 object BetActor {
   def apply(): Behavior[BetCommand] = behavior(Map.empty)
 
+
+
+
+
   private def behavior(state: Map[UUID, Bet]): Behavior[BetCommand] =
     Behaviors.receive { (context, message) =>
       message match {
         case PlaceBet(betId, userId, matchId, selection, stake, offeredOdds) =>
           val updatedState = state + (betId -> Bet(betId, userId, matchId, selection, stake, offeredOdds))
-
 
           behavior(updatedState)
 
